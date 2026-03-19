@@ -1,0 +1,34 @@
+name: auto-triage-ci
+description: Route qualifying GitHub Actions workflow failures to GitHub Copilot by creating a structured issue (and optionally assigning it).
+author: Open Source
+inputs:
+  github_token:
+    description: GitHub token with permissions to read Actions data and create issues.
+    required: true
+  assign_agent:
+    description: Attempt to auto-assign the created/reused issue to GitHub Copilot (auto-detected).
+    required: false
+    default: "true"
+  create_issue_for_unqualified_failure:
+    description: If true, create a plain triage issue even when the failure is not eligible for Copilot.
+    required: false
+    default: "false"
+  max_log_lines:
+    description: Maximum number of log lines to include in the issue body.
+    required: false
+    default: "200"
+outputs:
+  created_issue:
+    description: "true if a new issue was created; false if reused or no issue was created."
+  issue_number:
+    description: Issue number that was created or reused (empty if none).
+  eligible_for_copilot:
+    description: "true if this failure was classified as a good candidate for Copilot-assisted fixing."
+  failure_type:
+    description: Classified failure type (lint, formatting, typecheck, compile, test, ineligible, unknown).
+  summary:
+    description: Short human-readable summary of what the action did.
+runs:
+  using: node20
+  main: dist/index.js
+

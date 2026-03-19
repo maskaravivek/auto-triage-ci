@@ -1,0 +1,30 @@
+{
+  "name": "auto-triage-ci",
+  "version": "0.1.0",
+  "description": "Reusable GitHub Action that routes qualifying CI failures to GitHub Copilot via structured issues.",
+  "license": "MIT",
+  "private": true,
+  "main": "dist/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "bundle": "npm run build && ncc build lib/index.js -o dist -m",
+    "package": "npm run bundle",
+    "check": "npm run test && npm run bundle"
+  },
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.0",
+    "adm-zip": "^0.5.12"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.9",
+    "@vercel/ncc": "^0.38.1",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}

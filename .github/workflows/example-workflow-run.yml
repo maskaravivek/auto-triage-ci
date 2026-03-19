@@ -1,0 +1,33 @@
+name: Example - Auto triage failed CI runs
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+permissions:
+  actions: read
+  issues: write
+
+jobs:
+  triage:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      # If you use this file in another repository, remove checkout and reference the published action:
+      # - uses: your-org/auto-triage-ci@v1
+      - uses: actions/checkout@v4
+      - name: Route failure to Copilot (if eligible)
+        id: triage
+        uses: ./
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Print outputs
+        run: |
+          echo "created_issue=${{ steps.triage.outputs.created_issue }}"
+          echo "issue_number=${{ steps.triage.outputs.issue_number }}"
+          echo "eligible_for_copilot=${{ steps.triage.outputs.eligible_for_copilot }}"
+          echo "failure_type=${{ steps.triage.outputs.failure_type }}"
+          echo "summary=${{ steps.triage.outputs.summary }}"
+
